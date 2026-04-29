@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>LinkSafeX</title>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <img src="logo.png" alt="logo" class="logo"/>
+    <span class="app-title">LinkSafe<span class="x">X</span></span>
+    <div class="header-actions">
+      <button id="theme-btn" title="Toggle dark mode">🌙</button>
+      <button id="export-btn" title="Export all links">⬇ Export</button>
+      <label id="import-label" title="Import links">⬆ Import<input type="file" id="import-input" accept=".json"/></label>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-row">
+    <input type="text" id="search_input" placeholder="🔍  Search links..."/>
+  </div>
+
+  <!-- Folder creation -->
+  <div class="row">
+    <input type="text" id="folder_input" placeholder="New folder name..."/>
+    <button id="create_folder_btn">+ CREATE</button>
+  </div>
+
+  <!-- Folder select -->
+  <select id="folder_select">
+    <option value="">-- Choose a folder --</option>
+  </select>
+
+  <!-- Link input -->
+  <input type="text" id="input_El" placeholder="Paste the link here..."/>
+
+  <!-- Action buttons -->
+  <div class="btn-row">
+    <button id="input_btn">💾 SAVE</button>
+    <button id="tab-btn">📌 SAVE TAB</button>
+    <button id="delete-btn">🗑 DELETE ALL</button>
+    <button id="delete-folder-btn">✕ DELETE FOLDER</button>
+  </div>
+
+  <p id="msg"></p>
+
+  <!-- Move link modal -->
+  <div id="move-modal" class="modal hidden">
+    <div class="modal-box">
+      <p>Move link to folder:</p>
+      <select id="move-select"></select>
+      <div class="modal-btns">
+        <button id="move-confirm-btn">MOVE</button>
+        <button id="move-cancel-btn">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Links list -->
+  <div class="table-container">
+    <div class="table-header">
+      <span id="list_header">Links</span>
+      <span id="link-count" class="link-count"></span>
+    </div>
+    <ul id="list"></ul>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

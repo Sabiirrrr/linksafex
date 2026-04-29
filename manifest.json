@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "version": "2.0",
+  "name": "LinkSafeX",
+  "description": "Save and organize your links by folder",
+  "permissions": ["tabs"],
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": "logo.png"
+  }
+}

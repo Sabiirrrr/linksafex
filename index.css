@@ -1,0 +1,397 @@
+/* ── Variables ───────────────────────────────────────────── */
+:root {
+  --bg:        #daeeff;
+  --surface:   #ffffff;
+  --border:    #b0cfe8;
+  --primary:   #00246b;
+  --accent:    #1565d8;
+  --danger:    #cc1f36;
+  --move:      #1a7a4a;
+  --text:      #0a1a3a;
+  --muted:     #6b84a3;
+  --row-even:  #f0f7ff;
+  --header-bg: #00246b;
+  --header-fg: #ffffff;
+  --msg-ok:    #1a7a4a;
+  --msg-err:   #cc1f36;
+  --shadow:    0 2px 8px rgba(0,36,107,0.13);
+}
+
+body.dark {
+  --bg:        #0d1b2e;
+  --surface:   #162035;
+  --border:    #2a3f5f;
+  --primary:   #4a90d9;
+  --accent:    #5ba3f5;
+  --danger:    #e05c6e;
+  --move:      #3dba74;
+  --text:      #d0e4f7;
+  --muted:     #7a9bbf;
+  --row-even:  #1a2a40;
+  --header-bg: #0a1525;
+  --header-fg: #d0e4f7;
+  --msg-ok:    #3dba74;
+  --msg-err:   #e05c6e;
+  --shadow:    0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* ── Reset & Base ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-width: 400px;
+  max-width: 420px;
+  padding: 10px 12px 16px;
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.5px;
+  flex: 1;
+}
+
+.app-title .x { color: var(--accent); }
+
+.header-actions {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.header-actions button,
+#import-label {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.header-actions button:hover,
+#import-label:hover { background: var(--border); }
+
+#import-input { display: none; }
+
+/* ── Search ──────────────────────────────────────────────── */
+.search-row { margin-bottom: 8px; }
+
+#search_input {
+  width: 100%;
+  height: 30px;
+  border-radius: 5px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 12px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#search_input:focus { border-color: var(--accent); }
+
+/* ── Folder row ──────────────────────────────────────────── */
+.row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+#folder_input {
+  flex: 1;
+  height: 30px;
+  border-radius: 5px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 10px;
+  font-size: 13px;
+  outline: none;
+}
+
+#folder_input:focus { border-color: var(--accent); }
+
+#create_folder_btn {
+  height: 30px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 0 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+#create_folder_btn:hover { opacity: 0.85; }
+
+/* ── Select ──────────────────────────────────────────────── */
+#folder_select {
+  width: 100%;
+  height: 30px;
+  border-radius: 5px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 8px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  outline: none;
+}
+
+/* ── Link input ──────────────────────────────────────────── */
+#input_El {
+  width: 100%;
+  height: 30px;
+  border-radius: 5px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 12px;
+  font-size: 13px;
+  margin-bottom: 7px;
+  outline: none;
+  box-shadow: var(--shadow);
+}
+
+#input_El:focus { border-color: var(--accent); }
+
+/* ── Button row ──────────────────────────────────────────── */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.btn-row button {
+  flex: 1;
+  min-width: 80px;
+  height: 27px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-row button:hover { opacity: 0.85; }
+
+#input_btn       { background: var(--primary); color: white; }
+#tab-btn         { background: var(--accent);  color: white; }
+#delete-btn      { background: var(--danger);  color: white; }
+#delete-folder-btn { background: #7a3500; color: white; }
+
+/* ── Message ─────────────────────────────────────────────── */
+#msg {
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  min-height: 20px;
+  margin: 4px 0;
+  transition: color 0.2s;
+}
+
+/* ── Table ───────────────────────────────────────────────── */
+.table-container {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--header-bg);
+  color: var(--header-fg);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.link-count {
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 2px 8px;
+}
+
+#list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#list li {
+  display: flex;
+  align-items: center;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  gap: 6px;
+  transition: background 0.15s;
+}
+
+#list li:last-child { border-bottom: none; }
+#list li:nth-child(even) { background: var(--row-even); }
+#list li:hover { background: var(--border); }
+
+/* Favicon */
+.favicon {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* Link text + date */
+.link-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+#list li a {
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+#list li a:hover { text-decoration: underline; }
+
+.link-title {
+  font-size: 11px;
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-date {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* Action buttons on each link */
+.link-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.link-actions button {
+  border: none;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 7px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.link-actions button:hover { opacity: 0.8; }
+
+.btn-move   { background: var(--move);   color: white; }
+.btn-delete { background: var(--danger); color: white; }
+
+/* ── Modal ───────────────────────────────────────────────── */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal.hidden { display: none; }
+
+.modal-box {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.modal-box p {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.modal-box select {
+  width: 100%;
+  height: 32px;
+  border-radius: 5px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  padding: 0 8px;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-btns button {
+  flex: 1;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#move-confirm-btn { background: var(--move);    color: white; }
+#move-cancel-btn  { background: var(--danger);  color: white; }
